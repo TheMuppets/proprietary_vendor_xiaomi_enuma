@@ -1,6 +1,6 @@
 {
   "config":{
-    "hw_platform": ["MTP", "Surf", "HAYDN", "ELISH"],
+    "hw_platform": ["MTP", "Surf", "HAYDN", "ENUMA"],
     "soc_id": ["321", "339", "356", "415", "356"]
   },
     "sx932x_0":{

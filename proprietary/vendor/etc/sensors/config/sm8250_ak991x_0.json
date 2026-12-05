@@ -1,7 +1,7 @@
 {
   "config":
   {
-    "hw_platform": ["MTP", "Surf", "ELISH"],
+    "hw_platform": ["MTP", "Surf", "ENUMA"],
     "soc_id": ["321", "339", "356"]
   },
   "ak0991x_0_platform":{

@@ -46,7 +46,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "audio.primary.elish",
+    name: "libril",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -54,7 +54,60 @@ cc_prebuilt_library_shared {
     target: {
         android_arm: {
             srcs: [
-                "proprietary/vendor/lib/hw/audio.primary.elish.so",
+                "proprietary/vendor/lib/libril.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libhardware_legacy",
+                "librilutils",
+                "android.hardware.radio@1.0",
+                "android.hardware.radio@1.1",
+                "android.hardware.radio.deprecated@1.0",
+                "libhidlbase",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/libril.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libhardware_legacy",
+                "librilutils",
+                "android.hardware.radio@1.0",
+                "android.hardware.radio@1.1",
+                "android.hardware.radio.deprecated@1.0",
+                "libhidlbase",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "both",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "audio.primary.enuma",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm: {
+            srcs: [
+                "proprietary/vendor/lib/hw/audio.primary.enuma.so",
             ],
             shared_libs: [
                 "libbase",
@@ -123,7 +176,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "liba2dpoffload_elish",
+    name: "liba2dpoffload_enuma",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -131,7 +184,7 @@ cc_prebuilt_library_shared {
     target: {
         android_arm: {
             srcs: [
-                "proprietary/vendor/lib/liba2dpoffload_elish.so",
+                "proprietary/vendor/lib/liba2dpoffload_enuma.so",
             ],
             shared_libs: [
                 "libaudioutils",
@@ -375,7 +428,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "com.qti.actuator.elish_cn3927_ov13b10",
+    name: "com.qti.actuator.enuma_gt9764_ov50c40",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -383,7 +436,7 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/vendor/lib64/camera/com.qti.actuator.elish_cn3927_ov13b10.so",
+                "proprietary/vendor/lib64/camera/com.qti.actuator.enuma_gt9764_ov50c40.so",
             ],
             shared_libs: [
                 "libc++",
@@ -404,7 +457,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "com.qti.eeprom.elish_aac_ov8856_p24c64f",
+    name: "com.qti.eeprom.enuma_aac_ov8856_p24c64f",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -412,7 +465,7 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/vendor/lib64/camera/com.qti.eeprom.elish_aac_ov8856_p24c64f.so",
+                "proprietary/vendor/lib64/camera/com.qti.eeprom.enuma_aac_ov8856_p24c64f.so",
             ],
             shared_libs: [
                 "libc++",
@@ -433,7 +486,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "com.qti.eeprom.elish_ofilm_ov13b10_bl24sa64",
+    name: "com.qti.eeprom.enuma_qtech_hi556",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -441,7 +494,7 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/vendor/lib64/camera/com.qti.eeprom.elish_ofilm_ov13b10_bl24sa64.so",
+                "proprietary/vendor/lib64/camera/com.qti.eeprom.enuma_qtech_hi556.so",
             ],
             shared_libs: [
                 "libc++",
@@ -462,7 +515,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "com.qti.eeprom.elish_qtech_hi556",
+    name: "com.qti.eeprom.enuma_qtech_ov48d40_bl24sa64",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -470,7 +523,36 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/vendor/lib64/camera/com.qti.eeprom.elish_qtech_hi556.so",
+                "proprietary/vendor/lib64/camera/com.qti.eeprom.enuma_qtech_ov48d40_bl24sa64.so",
+            ],
+            shared_libs: [
+                "libc++",
+                "libcutils",
+                "liblog",
+                "libofflinelog",
+                "libsync",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "camera",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "com.qti.eeprom.enuma_qtech_ov50c40_bl24sa64",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/camera/com.qti.eeprom.enuma_qtech_ov50c40_bl24sa64.so",
             ],
             shared_libs: [
                 "libc++",
@@ -549,7 +631,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "com.qti.sensor.elish_hi556",
+    name: "com.qti.sensor.enuma_hi556",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -557,7 +639,7 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/vendor/lib64/camera/com.qti.sensor.elish_hi556.so",
+                "proprietary/vendor/lib64/camera/com.qti.sensor.enuma_hi556.so",
             ],
             shared_libs: [
                 "libc++",
@@ -578,7 +660,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "com.qti.sensor.elish_ov13b10",
+    name: "com.qti.sensor.enuma_ov48d40",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -586,7 +668,7 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/vendor/lib64/camera/com.qti.sensor.elish_ov13b10.so",
+                "proprietary/vendor/lib64/camera/com.qti.sensor.enuma_ov48d40.so",
             ],
             shared_libs: [
                 "libc++",
@@ -607,7 +689,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "com.qti.sensor.elish_ov8856",
+    name: "com.qti.sensor.enuma_ov50c40",
     owner: "xiaomi",
     strip: {
         none: true,
@@ -615,7 +697,36 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/vendor/lib64/camera/com.qti.sensor.elish_ov8856.so",
+                "proprietary/vendor/lib64/camera/com.qti.sensor.enuma_ov50c40.so",
+            ],
+            shared_libs: [
+                "libc++",
+                "libcutils",
+                "liblog",
+                "libofflinelog",
+                "libsync",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    relative_install_path: "camera",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "com.qti.sensor.enuma_ov8856",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/camera/com.qti.sensor.enuma_ov8856.so",
             ],
             shared_libs: [
                 "libc++",
@@ -7006,6 +7117,78 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.radio.qtiradio@2.5",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.hardware.radio.qtiradio@2.5.so",
+            ],
+            shared_libs: [
+                "android.hardware.radio@1.0",
+                "android.hardware.radio@1.1",
+                "vendor.qti.hardware.radio.qtiradio@1.0",
+                "vendor.qti.hardware.radio.qtiradio@2.0",
+                "vendor.qti.hardware.radio.qtiradio@2.1",
+                "vendor.qti.hardware.radio.qtiradio@2.2",
+                "vendor.qti.hardware.radio.qtiradio@2.3",
+                "vendor.qti.hardware.radio.qtiradio@2.4",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.radio.qtiradio@2.6",
+    owner: "xiaomi",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/lib64/vendor.qti.hardware.radio.qtiradio@2.6.so",
+            ],
+            shared_libs: [
+                "android.hardware.radio@1.0",
+                "vendor.qti.hardware.radio.qtiradio@1.0",
+                "vendor.qti.hardware.radio.qtiradio@2.0",
+                "vendor.qti.hardware.radio.qtiradio@2.1",
+                "vendor.qti.hardware.radio.qtiradio@2.2",
+                "vendor.qti.hardware.radio.qtiradio@2.3",
+                "vendor.qti.hardware.radio.qtiradio@2.4",
+                "vendor.qti.hardware.radio.qtiradio@2.5",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    soc_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "vendor.qti.hardware.sensorscalibrate@1.0",
     owner: "xiaomi",
     strip: {
@@ -7339,15 +7522,6 @@ prebuilt_rfsa {
     soc_specific: true,
 }
 
-prebuilt_etc_xml {
-    name: "android.hardware.gnss@2.1-service-airoha.xml",
-    owner: "xiaomi",
-    src: "proprietary/vendor/etc/vintf/manifest/android.hardware.gnss@2.1-service-airoha.xml",
-    filename_from_src: true,
-    sub_dir: "vintf/manifest",
-    soc_specific: true,
-}
-
 cc_prebuilt_binary {
     name: "batterysecret",
     owner: "xiaomi",
@@ -7408,68 +7582,6 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
-    name: "airoha.hardware.anld",
-    owner: "xiaomi",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/hw/airoha.hardware.anld",
-            ],
-            shared_libs: [
-                "liblog",
-                "libcurl",
-                "libcutils",
-                "libc++_shared",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    relative_install_path: "hw",
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
-    name: "android.hardware.gnss@2.1-service-airoha",
-    owner: "xiaomi",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/hw/android.hardware.gnss@2.1-service-airoha",
-            ],
-            shared_libs: [
-                "libhidlbase",
-                "libutils",
-                "android.hardware.gnss@2.1",
-                "android.hardware.gnss.measurement_corrections@1.1",
-                "android.hardware.gnss@1.0",
-                "android.hardware.gnss@1.1",
-                "android.hardware.gnss@2.0",
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    relative_install_path: "hw",
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
     name: "vendor.qti.hardware.sensorscalibrate@1.0-service",
     owner: "xiaomi",
     target: {
@@ -7513,6 +7625,33 @@ sh_binary {
     owner: "xiaomi",
     src: "proprietary/vendor/bin/init.qti.chg_policy.sh",
     filename: "init.qti.chg_policy.sh",
+    soc_specific: true,
+}
+
+cc_prebuilt_binary {
+    name: "nv_mac",
+    owner: "xiaomi",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/vendor/bin/nv_mac",
+            ],
+            shared_libs: [
+                "libcutils",
+                "liblog",
+                "libqmi_cci",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    prefer: true,
     soc_specific: true,
 }
 

@@ -1,6 +1,6 @@
 {
   "config":{
-    "hw_platform": ["MTP", "Dragon", "Surf", "HDK", "ELISH"],
+    "hw_platform": ["MTP", "Dragon", "Surf", "HDK", "ENUMA"],
     "soc_id": ["321", "339", "356"]
   },
   "lsm6dso_0_platform":{
@@ -64,10 +64,10 @@
     },
     ".orient":{
       "owner": "lsm6dso",
-      "x":{ "type": "str", "ver": "5",
+      "x":{ "type": "str", "ver": "6",
         "data": "-y"
       },
-      "y":{ "type": "str", "ver": "5",
+      "y":{ "type": "str", "ver": "6",
         "data": "-x"
       },
       "z":{ "type": "str", "ver": "3",
